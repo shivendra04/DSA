@@ -1,0 +1,47 @@
+'''
+Given an undirected graph with V vertices numbered from 0 to V - 1, represented by an adjacency list adj[][], where adj[u] contains all vertices adjacent to vertex u, find if the graph contains a cycle.
+
+Note: The graph may consist of multiple connected components.
+
+Examples:
+
+
+
+Input: adj[][]= [[1, 2], [0, 2], [0, 1, 3], [2]]
+
+file
+ 
+Output: true
+Explanation: There is a cycle 0 -> 2 -> 1  -> 0
+
+Input: adj[][] = [[1], [0, 2], [1, 3], [2]] 
+
+file
+ 
+Output: false
+Explanation: There is no cycle in the given graph.
+
+'''
+def dfs(node, parent_node, visited, adj):
+    visited[node] = True
+    for neigh in adj[node]:
+        if not visited[neigh]:
+            if dfs(neigh, node, visited, adj) == True:
+                return True
+        elif neigh != parent_node:
+            return True
+    return False
+
+def detect_cycle(adj):
+    visited = [False]*len(adj)
+    for node in range(len(adj)):
+        if not visited[node] and dfs(node, -1, visited, adj):
+            return True
+    return False
+
+
+def main():
+   adj= [[1, 2], [0, 2], [0, 1, 3], [2]]
+   return detect_cycle(adj)
+
+print(main())
